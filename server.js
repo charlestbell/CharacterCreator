@@ -17,14 +17,26 @@ const PORT = process.env.PORT || 3001;
 // Define middleware here
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+// trust proxy so secure cookies work behind Railway proxy in production
+app.set("trust proxy", 1);
+
+const SESSION_SECRET = process.env.SECRET_KEY || "dev-secret-change-me";
+const mongoUrl = process.env.MONGODB_URI || "mongodb://localhost/users";
+
 app.use(
   session({
-    secret: process.env.SECRET_KEY,
+    secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    cookie: { secure: false },
+    cookie: {
+      secure: process.env.NODE_ENV === "production",
+      httpOnly: true,
+      sameSite: process.env.NODE_ENV === "production" ? "lax" : "lax",
+      maxAge: 1000 * 60 * 60 * 24 * 7,
+    },
     store: MongoStore.create({
-      mongoUrl: process.env.MONGODB_URI || "mongodb://localhost/users",
+      mongoUrl,
       ttl: 60 * 60 * 24 * 7,
     }),
   })
