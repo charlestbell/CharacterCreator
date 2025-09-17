@@ -3,9 +3,10 @@ const express = require("express");
 const mongoose = require("mongoose");
 const routes = require("./routes");
 const app = express();
-require('dotenv').config();
+require("dotenv").config();
 
 const session = require("express-session");
+const MongoStore = require("connect-mongo");
 
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
@@ -16,14 +17,18 @@ const PORT = process.env.PORT || 3001;
 // Define middleware here
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-app.use(session({
-  secret: process.env.SECRET_KEY,
-  resave: false,
-  saveUninitialized: false,
-  cookie: { secure: false }
-}))
-
-
+app.use(
+  session({
+    secret: process.env.SECRET_KEY,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { secure: false },
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGODB_URI || "mongodb://localhost/users",
+      ttl: 60 * 60 * 24 * 7,
+    }),
+  })
+);
 
 // Passport configuration
 app.use(passport.initialize());
@@ -40,13 +45,14 @@ if (process.env.NODE_ENV === "production") {
 // Add routes, both API and view
 app.use(routes);
 
-
 // Connect to the Mongo DB
-mongoose.connect(process.env.MONGODB_URI || "mongodb://localhost/users", {
-  useUnifiedTopology: true,
-  useNewUrlParser: true,
-  useCreateIndex: true,
-}).then(() => console.log('MongoDB Connected...'));
+mongoose
+  .connect(process.env.MONGODB_URI || "mongodb://localhost/users", {
+    useUnifiedTopology: true,
+    useNewUrlParser: true,
+    useCreateIndex: true,
+  })
+  .then(() => console.log("MongoDB Connected..."));
 
 // Start the API server
 app.listen(PORT, function () {

@@ -9,18 +9,7 @@ Made by Garth, Curtis, C.T, Avelica, Ty
 
 # <a name="description"></a> Description / Features
 
-Generate DnD 5e characters with relative ease, with our easy to use character creator similar to that of a video game.
-
-# <a name="installation"></a> Installation
-
-No installation necessary.
-
-# <a name="usage"></a> Usage
-
-Navigate to the website, log in, and click on a character to begin the build process.
-
-[Description / Features](#description)
-Allows users to create a character for dungeons and dragons!
+Generate DnD 5e characters with our easy to use character creator just like in a video game.
 
 - A proper authentification page that allows user to log in
 
@@ -34,20 +23,21 @@ Allows users to create a character for dungeons and dragons!
 
 - Race, and class abilities, that are listed in the character sheet
 
--Organized spells
+- Organized spells
 
 - Character Storage
 
 - A simple, character sheet that is generated at the end.
 
-- Deletion of essessive characters
+- Deletion of exess characters
 
-[Installation](#installation)
-No installation needed, simply go to the website.
+# <a name="installation"></a> Installation
 
-[Tests](#test)
+No installation necessary.
 
-[Contact information](#contact)
+# <a name="usage"></a> Usage
+
+Navigate to the website, log in, and click on a character to begin the build process.
 
 # License
 
